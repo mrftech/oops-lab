@@ -8,18 +8,17 @@ const projects = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
+    /** One line: what it is, or the question it asks. */
     tagline: z.string(),
     status: z.enum(['live', 'testing', 'building', 'archived']),
     tags: z.array(z.string()).default([]),
-    /** Sort position on the shelf (lowest first). Also drives the EXP—00N label. */
+    /** Position in the index (lowest first). Also shown as the entry number. */
     order: z.number(),
-    /** Which CSS thumbnail art to show. */
-    thumb: z.enum(['world', 'bloom', 'tiny', 'museum', 'prompt', 'dice']),
-    /** Small mono label in the thumbnail corner, e.g. WORLD_001. */
-    code: z.string(),
-    /** Where the project lives. Leave out for "coming soon". */
+    /** Where the project lives. Leave out while it isn't public. */
     url: z.url().optional(),
-    /** Placeholder entry: shows the "illustrative" footnote on the home page. */
+    /** Last meaningful update, e.g. 2026-11-20. Shown when set. */
+    updated: z.coerce.date().optional(),
+    /** Placeholder entry: shows the "placeholder" note on the home page. */
     sample: z.boolean().default(false),
   }),
 });

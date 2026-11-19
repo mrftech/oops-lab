@@ -5,7 +5,8 @@ Home for all my projects: a static [Astro](https://astro.build) site served by a
 ```
 src/content/projects/*.md   one file per project (the file name is its slug)
 src/pages/                  index, 404, projects.json (slug list for the API)
-src/components/             ProjectCard, LoveButton, Header, Footer
+src/components/             ProjectRow, LoveButton, Header, Footer
+src/styles/global.css       design tokens (light + dark) and layout
 worker/index.ts             Hono API: GET /api/loves, POST /api/loves/:slug
 migrations/                 D1 schema
 design/                     original HTML concept (reference only)
@@ -18,17 +19,17 @@ Create `src/content/projects/my-thing.md`:
 ```md
 ---
 title: My Thing
-tagline: One sentence about it.
+tagline: One sentence: what it is, or the question it asks.
 status: live            # live | testing | building | archived
 tags: [Tool, Web]
-order: 7
-thumb: dice             # world | bloom | tiny | museum | prompt | dice
-code: FUN_007
-url: https://my-thing.example.com   # omit for "soon"
+order: 7                # position in the index, shown as the entry number
+url: https://my-thing.oopslab.xyz   # omit while it isn't public ("Not public yet")
+updated: 2026-11-20     # optional, shown as "Updated Nov 2026"
 ---
 ```
 
-Drop `sample: true` once an entry is real (the placeholder footnote disappears when no samples remain).
+Drop `sample: true` once an entry is real (its "Placeholder" tag and the page note disappear).
+Status filters only appear for statuses that have entries, and a search box appears once there are more than 12.
 Don't rename a file after launch: its name is the key for its love count.
 
 ## Develop

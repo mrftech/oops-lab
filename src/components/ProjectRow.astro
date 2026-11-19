@@ -1,0 +1,91 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import LoveButton from './LoveButton.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, tagline, status, tags, order, url, updated, sample } = project.data;
+
+const statusLabel = { live: 'Live', testing: 'Testing', building: 'Building', archived: 'Archived' }[status];
+const search = [title, tagline, status, ...tags].join(' ').toLowerCase();
+const num = String(order).padStart(2, '0');
+const updatedLabel = updated?.toLocaleDateString('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+<li class:list={['entry', { linked: !!url }]} data-status={status} data-search={search}>
+  <span class="num" aria-hidden="true">{num}</span>
+  <div class="main">
+    <h3 class="title">
+      {url ? <a class="stretch" href={url}>{title}</a> : title}
+    </h3>
+    <p class="desc">{tagline}</p>
+    {
+      (tags.length > 0 || updatedLabel || sample) && (
+        <div class="meta">
+          {sample && <span class="tag placeholder">Placeholder</span>}
+          {tags.map((t) => <span class="tag">{t}</span>)}
+          {updatedLabel && <span class="updated">Updated {updatedLabel}</span>}
+        </div>
+      )
+    }
+  </div>
+  <span class="status"><span class="dot" data-s={status}></span>{statusLabel}</span>
+  <div class="actions">
+    <LoveButton slug={project.id} title={title} />
+    {url ? <span class="go" aria-hidden="true">↗</span> : <span class="soon">Not public yet</span>}
+  </div>
+</li>
+
+<style>
+  .entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr) 8rem 9.5rem;
+    gap: 4px 24px;
+    align-items: start;
+    padding: 22px 14px;
+    margin-inline: -14px;
+    border-bottom: 1px solid var(--line);
+    border-radius: 12px;
+    transition: background 0.15s;
+  }
+  .entry[hidden] { display: none; }
+  .entry.linked:hover { background: var(--hover); }
+  .entry:has(.stretch:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+  .num { font: 500 13px/1.9 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .title { margin: 0; font-size: 1.25rem; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; }
+  .stretch { text-decoration: none; }
+  .stretch:focus-visible { outline: none; }
+  .stretch::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .entry.linked:hover .stretch { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  .desc { margin: 4px 0 0; max-width: 62ch; color: var(--ink-2); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 12px; }
+  .tag { padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; font: 500 12px/1 var(--mono); color: var(--muted); }
+  .updated { font: 500 12px/1 var(--mono); color: var(--muted); }
+  .placeholder { border-style: dashed; }
+
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 550; line-height: 1.9; color: var(--ink-2); }
+  .actions { display: flex; align-items: center; justify-content: end; gap: 10px; }
+  .go { display: grid; place-items: center; width: 40px; height: 40px; font-size: 18px; color: var(--ink-2); }
+  .entry.linked:hover .go { color: var(--ink); }
+  .soon { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+  @media (max-width: 760px) {
+    .entry {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: 'num status' 'main main' 'actions actions';
+      gap: 6px 12px;
+      padding: 20px 0;
+      margin-inline: 0;
+      border-radius: 0;
+    }
+    .num { grid-area: num; }
+    .status { grid-area: status; justify-self: end; }
+    .main { grid-area: main; }
+    .actions { grid-area: actions; justify-content: space-between; margin-top: 8px; }
+  }
+</style>

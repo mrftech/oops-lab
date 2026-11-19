@@ -10,8 +10,8 @@ interface Props {
 }
 
 const {
-  title = 'OopsLab — make something. see what happens.',
-  description = 'OopsLab is a public playground for useful tools, peculiar experiments, and ideas worth trying.',
+  title = 'OopsLab: small experiments, shipped in public',
+  description = 'An index of small tools, toys and experiments, each listed with its honest status. Some work. Some go oops.',
 } = Astro.props;
 ---
 
@@ -20,7 +20,9 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f4ee" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4f3ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)" />
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -29,9 +31,10 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
-  <body>
+  <body id="top">
+    <a class="skip" href="#content">Skip to content</a>
     <Header />
-    <main id="top">
+    <main id="content">
       <slot />
     </main>
     <Footer />
