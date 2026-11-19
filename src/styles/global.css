@@ -80,10 +80,21 @@ button, input { font: inherit; color: inherit; }
 /* ---------- header ---------- */
 .site-header { border-bottom: 1px solid var(--line); }
 .bar { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.wordmark { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -0.03em; text-decoration: none; }
+/* The logo is the one place that keeps the tilt: the "oops" moment. */
+.wordmark { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
 .mark {
-  width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
-  background: var(--accent); color: var(--accent-ink); font-size: 17px; font-weight: 900; line-height: 1;
+  width: 34px; height: 34px; border: 2px solid var(--accent-ink); border-radius: 10px;
+  display: grid; place-items: center; transform: rotate(-7deg);
+  background: var(--accent); color: var(--accent-ink); font-size: 21px; font-weight: 900; line-height: 1;
+  transition: transform 0.2s;
+}
+.wordmark:hover .mark { transform: rotate(-14deg); }
+.word { font-size: 25px; font-weight: 500; letter-spacing: -0.06em; line-height: 1; }
+.word b { font-weight: 900; }
+.dot-end { color: var(--muted); font-weight: 900; }
+@media (max-width: 480px) {
+  .mark { width: 30px; height: 30px; font-size: 18px; }
+  .word { font-size: 22px; }
 }
 .nav { display: flex; gap: 2px; }
 .nav a { padding: 10px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 550; color: var(--ink-2); }
