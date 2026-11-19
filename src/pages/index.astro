@@ -2,8 +2,10 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import ProjectRow from '../components/ProjectRow.astro';
+import FeaturedProject from '../components/FeaturedProject.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.find((p) => p.data.featured);
 const total = projects.length;
 const hasSamples = projects.some((p) => p.data.sample);
 const label = hasSamples ? 'example experiments' : 'experiments';
@@ -18,15 +20,18 @@ const filters = [
 ---
 
 <Layout>
-  <section class="wrap hero">
-    <p class="eyebrow"><span class="star" aria-hidden="true">✳</span> WELCOME TO THE INTERNET WORKBENCH</p>
-    <h1>Make stuff.<br /><mark>Break stuff.</mark><br /><em>Repeat.</em></h1>
-    <p class="lede">A public playground for tiny tools, strange ideas, and experiments that might just work. Some polished. Some messy. All worth trying.</p>
-    <div class="buttons">
-      <a class="button" href="#experiments">Explore the experiments <span aria-hidden="true">↗</span></a>
-      <button class="button ghost" id="surpriseBtn" type="button">Surprise me <span aria-hidden="true">✳</span></button>
+  <section class:list={['wrap', 'hero', { 'has-featured': !!featured }]}>
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="star" aria-hidden="true">✳</span> WELCOME TO THE INTERNET WORKBENCH</p>
+      <h1>Make stuff.<br /><mark>Break stuff.</mark><br /><em>Repeat.</em></h1>
+      <p class="lede">A public playground for tiny tools, strange ideas, and experiments that might just work. Some polished. Some messy. All worth trying.</p>
+      <div class="buttons">
+        <a class="button" href="#experiments">Explore the experiments <span aria-hidden="true">↗</span></a>
+        <button class="button ghost" id="surpriseBtn" type="button">Surprise me <span aria-hidden="true">✳</span></button>
+      </div>
+      <p class="hero-aside"><span aria-hidden="true">↳</span> Made with curiosity. Occasionally with bugs.</p>
     </div>
-    <p class="hero-aside"><span aria-hidden="true">↳</span> Made with curiosity. Occasionally with bugs.</p>
+    {featured && <FeaturedProject project={featured} />}
   </section>
 
   <section class="wrap index" id="experiments" aria-labelledby="shelf-title">

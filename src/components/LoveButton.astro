@@ -90,6 +90,9 @@ const { slug, title } = Astro.props;
     })
     .catch(() => {});
 
+  // A project can have more than one heart on the page (featured card + its row): repaint them all.
+  const paintSlug = (slug: string) => buttons.filter((b) => b.dataset.love === slug).forEach(paint);
+
   buttons.forEach((btn) =>
     btn.addEventListener('click', async () => {
       const slug = btn.dataset.love!;
@@ -97,7 +100,7 @@ const { slug, title } = Astro.props;
 
       loved.add(slug);
       counts[slug] = (counts[slug] ?? 0) + 1;
-      paint(btn);
+      paintSlug(slug);
 
       try {
         const res = await fetch(`/api/loves/${encodeURIComponent(slug)}`, { method: 'POST' });
@@ -109,7 +112,7 @@ const { slug, title } = Astro.props;
         loved.delete(slug);
         counts[slug] = Math.max(0, (counts[slug] ?? 1) - 1);
       }
-      paint(btn);
+      paintSlug(slug);
     }),
   );
 </script>

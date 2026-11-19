@@ -138,6 +138,11 @@ h1 mark { padding: 0 0.06em; }
 h1 em { font-style: normal; color: var(--muted); }
 .lede { margin: 28px 0 26px; max-width: 48ch; font-size: clamp(1.0625rem, 1.6vw, 1.1875rem); line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
 .hero-aside { margin: 22px 0 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.hero.has-featured { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: clamp(32px, 5vw, 64px); }
+@media (max-width: 960px) {
+  .hero.has-featured { grid-template-columns: 1fr; }
+  .hero.has-featured .featured { max-width: 560px; }
+}
 
 /* ---------- experiment shelf ---------- */
 .index { padding: clamp(24px, 3vw, 40px) 0 clamp(64px, 8vw, 104px); scroll-margin-top: 16px; }

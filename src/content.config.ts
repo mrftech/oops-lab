@@ -18,6 +18,8 @@ const projects = defineCollection({
     url: z.url().optional(),
     /** Last meaningful update, e.g. 2026-11-20. Shown when set. */
     updated: z.coerce.date().optional(),
+    /** Show this project in the hero's featured card. If several are set, the lowest `order` wins. */
+    featured: z.boolean().default(false),
     /** Placeholder entry: shows the "placeholder" note on the home page. */
     sample: z.boolean().default(false),
   }),

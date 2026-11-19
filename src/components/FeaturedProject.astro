@@ -1,0 +1,120 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import LoveButton from './LoveButton.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, tagline, status, tags, order, url } = project.data;
+const statusLabel = { live: 'Live', testing: 'Testing', building: 'Building', archived: 'Archived' }[status];
+const num = String(order).padStart(3, '0');
+---
+
+<article class:list={['featured', { linked: !!url }]} aria-labelledby="featured-title">
+  <div class="top">
+    <span class="tag-line">SPECIMEN / {num}</span>
+    <span class="status"><span class="dot" data-s={status}></span>{statusLabel}</span>
+  </div>
+
+  <div class="body">
+    <h2 id="featured-title" class="title">
+      {url ? <a class="stretch" href={url}>{title}</a> : title}
+    </h2>
+    <p class="desc">{tagline}</p>
+    {tags.length > 0 && <div class="tags">{tags.map((t) => <span class="tag">{t}</span>)}</div>}
+  </div>
+
+  <div class="foot">
+    <LoveButton slug={project.id} title={title} />
+    {url ? <span class="go" aria-hidden="true">↗</span> : <span class="soon">soon</span>}
+  </div>
+
+  <span class="sticker" aria-hidden="true">oops! → interesting...</span>
+</article>
+
+<style>
+  .featured {
+    /* Always ink-on-lime, in light and dark mode. */
+    --ink: #16181a;
+    --ink-2: #2c322d;
+    --muted: #3d453e;
+    --line: rgb(22 24 26 / 0.18);
+    --line-strong: rgb(22 24 26 / 0.4);
+    --surface: #fbfaf6;
+    --hover: rgb(22 24 26 / 0.06);
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: 420px;
+    padding: 26px 28px 28px;
+    overflow: hidden;
+    border: 1.8px solid var(--ink);
+    border-radius: 28px;
+    background: #d5efab;
+    color: var(--ink);
+    box-shadow: 10px 11px 0 var(--shadow, #d8ddd0);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  /* faint rings, a nod to the original specimen artwork */
+  .featured::before {
+    content: '';
+    position: absolute;
+    inset: -40%;
+    z-index: -1;
+    background: repeating-radial-gradient(circle at 70% 62%, transparent 0 38px, rgb(40 56 30 / 0.1) 39px 40px);
+  }
+  .featured.linked:hover { transform: translateY(-4px); box-shadow: 12px 15px 0 var(--shadow, #d8ddd0); }
+  .featured:has(.stretch:focus-visible) { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .tag-line { font-size: 11px; font-weight: 850; letter-spacing: 0.11em; }
+  .status {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px;
+    border: 1px solid var(--line-strong); border-radius: 999px; background: rgb(255 255 255 / 0.55);
+    font-size: 13px; font-weight: 650;
+  }
+
+  .body { margin-top: auto; padding-top: 48px; }
+  .title { margin: 0; font-size: clamp(2.25rem, 4vw, 3.25rem); line-height: 1; letter-spacing: -0.06em; font-weight: 900; }
+  .stretch { text-decoration: none; }
+  .stretch:focus-visible { outline: none; }
+  .stretch::after { content: ''; position: absolute; inset: 0; z-index: 0; }
+  .featured.linked:hover .stretch { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  .desc { margin: 14px 0 0; max-width: 34ch; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .tag { padding: 5px 8px; border: 1px solid var(--line-strong); border-radius: 6px; background: rgb(255 255 255 / 0.5); font: 500 12px/1 var(--mono); color: var(--muted); }
+
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line-strong); }
+  .go { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--surface); font-size: 18px; }
+  .soon { font-size: 13px; font-weight: 650; color: var(--muted); }
+
+  .sticker {
+    position: absolute;
+    right: 24px;
+    top: 72px;
+    padding: 9px 11px;
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    background: var(--surface);
+    box-shadow: 3px 3px 0 var(--ink);
+    font: 700 11px/1 var(--mono);
+    transform: rotate(-6deg);
+    pointer-events: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .featured { --shadow: #2a302b; }
+  }
+  @media (max-width: 860px) {
+    .featured { min-height: 340px; }
+  }
+  @media (max-width: 480px) {
+    .featured { padding: 22px 20px 22px; border-radius: 22px; box-shadow: 6px 7px 0 var(--shadow, #d8ddd0); }
+    .sticker { top: 82px; right: 16px; }
+    .body { padding-top: 88px; }
+  }
+</style>

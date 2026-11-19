@@ -25,6 +25,7 @@ tags: [Tool, Web]
 order: 7                # position in the index, shown as the entry number
 url: https://my-thing.oopslab.xyz   # omit while it isn't public (shows "soon")
 updated: 2026-11-20     # optional, shown as "Updated Nov 2026"
+featured: true          # optional: show it in the hero's "SPECIMEN" card (lowest order wins)
 ---
 ```
 
