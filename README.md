@@ -23,7 +23,7 @@ tagline: One sentence: what it is, or the question it asks.
 status: live            # live | testing | building | archived
 tags: [Tool, Web]
 order: 7                # position in the index, shown as the entry number
-url: https://my-thing.oopslab.xyz   # omit while it isn't public ("Not public yet")
+url: https://my-thing.oopslab.xyz   # omit while it isn't public (shows "soon")
 updated: 2026-11-20     # optional, shown as "Updated Nov 2026"
 ---
 ```
