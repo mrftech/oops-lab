@@ -6,89 +6,102 @@ import ProjectRow from '../components/ProjectRow.astro';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const total = projects.length;
 const hasSamples = projects.some((p) => p.data.sample);
+const label = hasSamples ? 'example experiments' : 'experiments';
 const showSearch = total > 12;
 
-const statuses = [
-  { key: 'live', label: 'Live', meaning: 'Works. Go use it.' },
-  { key: 'testing', label: 'Testing', meaning: 'Usable, with rough edges. Feedback welcome.' },
-  { key: 'building', label: 'Building', meaning: 'Not ready yet. Follow along.' },
-  { key: 'archived', label: 'Archived', meaning: 'Retired, or it went oops. Kept for the record.' },
-] as const;
-
-const counts = Object.fromEntries(statuses.map((s) => [s.key, projects.filter((p) => p.data.status === s.key).length]));
-const filters = statuses.filter((s) => counts[s.key] > 0);
+const filters = [
+  { key: 'live', label: 'Live' },
+  { key: 'testing', label: 'Testing' },
+  { key: 'building', label: 'Building' },
+  { key: 'archived', label: 'Archived' },
+].filter((f) => projects.some((p) => p.data.status === f.key));
 ---
 
 <Layout>
-  <section class="wrap intro">
-    <p class="kicker">A public lab notebook</p>
-    <h1>Small experiments, shipped in public. Some of them go <mark>oops</mark>.</h1>
-    <p class="lede">
-      Tools, toys and half-finished ideas. Every one is listed below with its honest status, including the ones that
-      didn't work out.
-    </p>
+  <section class="wrap hero">
+    <p class="eyebrow"><span class="star" aria-hidden="true">✳</span> WELCOME TO THE INTERNET WORKBENCH</p>
+    <h1>Make stuff.<br /><mark>Break stuff.</mark><br /><em>Repeat.</em></h1>
+    <p class="lede">A public playground for tiny tools, strange ideas, and experiments that might just work. Some polished. Some messy. All worth trying.</p>
+    <div class="buttons">
+      <a class="button" href="#experiments">Explore the experiments <span aria-hidden="true">↗</span></a>
+      <button class="button ghost" id="surpriseBtn" type="button">Surprise me <span aria-hidden="true">✳</span></button>
+    </div>
+    <p class="hero-aside"><span aria-hidden="true">↳</span> Made with curiosity. Occasionally with bugs.</p>
   </section>
 
-  <section class="wrap index" id="index" aria-labelledby="index-title">
+  <section class="wrap index" id="experiments" aria-labelledby="shelf-title">
+    <div class="section-top">
+      <div>
+        <p class="section-kicker">The experiment shelf</p>
+        <h2 id="shelf-title">Fresh from the lab.</h2>
+      </div>
+      <p class="section-sub">A living collection of projects in all stages of existence. Pick one, poke around, see what happens.</p>
+    </div>
+
     <div class="index-head">
-      <h2 id="index-title">Index</h2>
       {
         filters.length > 1 && (
-          <div class="filters" role="group" aria-label="Filter by status">
-            <button class="filter" type="button" data-filter="all" aria-pressed="true">
-              All <span class="n">{total}</span>
-            </button>
-            {filters.map((s) => (
-              <button class="filter" type="button" data-filter={s.key} aria-pressed="false">
-                <span class="dot" data-s={s.key} />
-                {s.label} <span class="n">{counts[s.key]}</span>
+          <div class="filters" role="group" aria-label="Filter projects by status">
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">Everything</button>
+            {filters.map((f) => (
+              <button class="filter" type="button" data-filter={f.key} aria-pressed="false">
+                <span class="dot" data-s={f.key} />
+                {f.label}
               </button>
             ))}
           </div>
         )
       }
+      {
+        showSearch && (
+          <label class="search">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="search" placeholder="Find an experiment..." aria-label="Search experiments" autocomplete="off" />
+          </label>
+        )
+      }
     </div>
-    {
-      showSearch && (
-        <label class="search">
-          <span class="sr-only">Search experiments</span>
-          <span aria-hidden="true">⌕</span>
-          <input type="search" id="search" placeholder="Search by name or tag" autocomplete="off" />
-        </label>
-      )
-    }
+    <p class="count" id="count" data-label={label} aria-live="polite">{total} {label}</p>
 
     <ol class="log" id="log">
       {projects.map((project) => <ProjectRow project={project} />)}
     </ol>
-    <p class="empty" id="empty" hidden>Nothing matches. Try another filter.</p>
-    <p class="sr-only" id="result" aria-live="polite"></p>
-    {hasSamples && <p class="note">Entries tagged "Placeholder" aren't real projects yet; they show how the index will look.</p>}
+    <p class="empty" id="empty" hidden>Nothing on this shelf. Try another search or filter <span aria-hidden="true">✳</span></p>
+    {hasSamples && <p class="note"><span aria-hidden="true">✳</span> Some entries are illustrative placeholders, not real deployments yet.</p>}
   </section>
 
-  <section class="wrap how" id="how" aria-labelledby="how-title">
-    <div class="how-grid">
-      <div class="how-copy">
-        <h2 id="how-title">How the lab works</h2>
-        <p>
-          Each project starts as a small question worth testing. It gets built in the open, and its status says
-          where it stands right now, not where I hoped it would be.
-        </p>
-        <p class="rule">It's only a bad idea until you try it.</p>
+  <section class="wrap principle" id="about">
+    <div class="big-note">
+      <p class="eyebrow">THE LAB'S ONE RULE</p>
+      <blockquote>It's only a bad idea until you try it.</blockquote>
+      <p class="note-footer">— probably someone at 2:37am</p>
+    </div>
+    <div class="principle-copy">
+      <p class="section-kicker">Why OopsLab exists</p>
+      <h2>Proof that curiosity beats perfection.</h2>
+      <p>Not a polished portfolio pretending everything worked on the first try. OopsLab is a public workbench: a place to make, test, break, document, and occasionally stumble into something genuinely useful.</p>
+      <ol class="manifesto">
+        <li><span aria-hidden="true">01/</span> Make things you wish existed.</li>
+        <li><span aria-hidden="true">02/</span> Show the experiments, not just the trophies.</li>
+        <li><span aria-hidden="true">03/</span> Leave the door open for the next idea.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="notes" id="notes">
+    <div class="wrap notes-grid">
+      <div>
+        <p class="section-kicker">Field notes</p>
+        <h2>Even the mistakes<br />make the cut.</h2>
+        <p class="section-sub">Every experiment has a story. Short updates on what shipped, what failed, and what surprised me. A lab notebook, not a press release.</p>
+        <a href="#experiments" class="button ghost small">Back to experiments <span aria-hidden="true">↗</span></a>
       </div>
-      <dl class="legend">
-        {
-          statuses.map((s) => (
-            <div>
-              <dt>
-                <span class="dot" data-s={s.key} />
-                {s.label}
-              </dt>
-              <dd>{s.meaning}</dd>
-            </div>
-          ))
-        }
-      </dl>
+      <div class="note-card">
+        <p class="eyebrow">SAMPLE FIELD NOTE / 000</p>
+        <h3>Small experiments are easier to start. That's the whole point.</h3>
+        <p>In a real note: the question, what I built, what surprised me, and what I'd do differently.</p>
+        <p class="tiny-label">SAMPLE ENTRY · REAL NOTES COMING SOON</p>
+      </div>
     </div>
   </section>
 </Layout>
@@ -97,8 +110,8 @@ const filters = statuses.filter((s) => counts[s.key] > 0);
   const entries = [...document.querySelectorAll<HTMLElement>('#log > li')];
   const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
   const search = document.querySelector<HTMLInputElement>('#search');
+  const count = document.querySelector<HTMLElement>('#count')!;
   const empty = document.querySelector<HTMLElement>('#empty')!;
-  const result = document.querySelector<HTMLElement>('#result')!;
   let active = 'all';
 
   function update() {
@@ -110,15 +123,31 @@ const filters = statuses.filter((s) => counts[s.key] > 0);
       if (match) shown++;
     }
     empty.hidden = shown !== 0;
-    result.textContent = `Showing ${shown} of ${entries.length} experiments`;
+    count.textContent = shown === entries.length ? `${entries.length} ${count.dataset.label}` : `${shown} of ${entries.length} ${count.dataset.label}`;
   }
 
-  filters.forEach((btn) =>
-    btn.addEventListener('click', () => {
-      active = btn.dataset.filter!;
-      filters.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      update();
-    }),
-  );
+  function setFilter(key: string) {
+    active = key;
+    filters.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
+    update();
+  }
+
+  filters.forEach((btn) => btn.addEventListener('click', () => setFilter(btn.dataset.filter!)));
   search?.addEventListener('input', update);
+
+  // Surprise me: open a random project that has a link; if none are linked yet, highlight a random entry.
+  document.querySelector('#surpriseBtn')!.addEventListener('click', () => {
+    const linked = entries.filter((el) => el.querySelector('a.stretch'));
+    if (linked.length) {
+      const pick = linked[Math.floor(Math.random() * linked.length)];
+      window.location.href = pick.querySelector<HTMLAnchorElement>('a.stretch')!.href;
+      return;
+    }
+    if (search) search.value = '';
+    setFilter('all');
+    const pick = entries[Math.floor(Math.random() * entries.length)];
+    pick.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    pick.classList.add('flash');
+    setTimeout(() => pick.classList.remove('flash'), 1600);
+  });
 </script>

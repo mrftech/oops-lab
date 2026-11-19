@@ -2,11 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Page not found · OopsLab" description="This page doesn't exist.">
+<Layout title="Oops — nothing here · OopsLab" description="This page doesn't exist. Which is, fittingly, an oops.">
   <section class="wrap lost">
-    <p class="code">Error 404</p>
-    <h1>This page went <mark>oops</mark>.</h1>
-    <p>It doesn't exist, or it moved. Everything that does exist is listed in the index.</p>
-    <a class="button" href="/#index">Go to the index <span aria-hidden="true">→</span></a>
+    <p class="code" aria-hidden="true">404</p>
+    <h1 class="sr-only">Page not found</h1>
+    <p>Oops. That page wandered off. It happens in a lab; at least this one is a good one for the museum.</p>
+    <a class="button" href="/">Back to the lab <span aria-hidden="true">↗</span></a>
   </section>
 </Layout>

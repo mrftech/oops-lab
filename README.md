@@ -28,7 +28,7 @@ updated: 2026-11-20     # optional, shown as "Updated Nov 2026"
 ---
 ```
 
-Drop `sample: true` once an entry is real (its "Placeholder" tag and the page note disappear).
+Drop `sample: true` once an entry is real (the placeholder note disappears when no samples remain).
 Status filters only appear for statuses that have entries, and a search box appears once there are more than 12.
 Don't rename a file after launch: its name is the key for its love count.
 

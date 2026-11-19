@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, tagline, status, tags, order, url, updated, sample } = project.data;
+const { title, tagline, status, tags, order, url, updated } = project.data;
 
 const statusLabel = { live: 'Live', testing: 'Testing', building: 'Building', archived: 'Archived' }[status];
 const search = [title, tagline, status, ...tags].join(' ').toLowerCase();
@@ -23,9 +23,8 @@ const updatedLabel = updated?.toLocaleDateString('en', { month: 'short', year: '
     </h3>
     <p class="desc">{tagline}</p>
     {
-      (tags.length > 0 || updatedLabel || sample) && (
+      (tags.length > 0 || updatedLabel) && (
         <div class="meta">
-          {sample && <span class="tag placeholder">Placeholder</span>}
           {tags.map((t) => <span class="tag">{t}</span>)}
           {updatedLabel && <span class="updated">Updated {updatedLabel}</span>}
         </div>
@@ -35,7 +34,7 @@ const updatedLabel = updated?.toLocaleDateString('en', { month: 'short', year: '
   <span class="status"><span class="dot" data-s={status}></span>{statusLabel}</span>
   <div class="actions">
     <LoveButton slug={project.id} title={title} />
-    {url ? <span class="go" aria-hidden="true">↗</span> : <span class="soon">Not public yet</span>}
+    {url ? <span class="go" aria-hidden="true">↗</span> : <span class="soon">soon</span>}
   </div>
 </li>
 
@@ -55,6 +54,7 @@ const updatedLabel = updated?.toLocaleDateString('en', { month: 'short', year: '
   .entry[hidden] { display: none; }
   .entry.linked:hover { background: var(--hover); }
   .entry:has(.stretch:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .entry.flash { background: color-mix(in srgb, var(--accent) 35%, transparent); }
 
   .num { font: 500 13px/1.9 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
   .title { margin: 0; font-size: 1.25rem; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; }
@@ -66,7 +66,6 @@ const updatedLabel = updated?.toLocaleDateString('en', { month: 'short', year: '
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 12px; }
   .tag { padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; font: 500 12px/1 var(--mono); color: var(--muted); }
   .updated { font: 500 12px/1 var(--mono); color: var(--muted); }
-  .placeholder { border-style: dashed; }
 
   .status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 550; line-height: 1.9; color: var(--ink-2); }
   .actions { display: flex; align-items: center; justify-content: end; gap: 10px; }
