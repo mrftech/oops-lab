@@ -1,0 +1,63 @@
+---
+import { author } from '../site.config';
+
+interface Props {
+  /** "hero": avatar + name + bio + links. "footer": links only. */
+  variant?: 'hero' | 'footer';
+}
+const { variant = 'hero' } = Astro.props;
+const links = author.links.filter((l) => l.label && l.href);
+const initial = author.name.trim().charAt(0).toUpperCase();
+---
+
+{
+  variant === 'hero' ? (
+    author.name && (
+      <div class="byline">
+        {author.avatar ? (
+          <img class="avatar" src={author.avatar} alt="" width="40" height="40" loading="lazy" />
+        ) : (
+          <span class="avatar initial" aria-hidden="true">{initial}</span>
+        )}
+        <p class="who">
+          <span class="name">{author.name}</span>
+          {author.bio && <span class="bio">{author.bio}</span>}
+        </p>
+        {links.length > 0 && (
+          <ul class="links" aria-label={`${author.name} elsewhere`}>
+            {links.map((l) => (
+              <li><a href={l.href} rel="me noopener">{l.label}</a></li>
+            ))}
+          </ul>
+        )}
+      </div>
+    )
+  ) : (
+    links.length > 0 && (
+      <ul class="footer-social" aria-label="Elsewhere">
+        {links.map((l) => (
+          <li><a href={l.href} rel="me noopener">{l.label}</a></li>
+        ))}
+      </ul>
+    )
+  )
+}
+
+<style>
+  .byline { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
+  .initial { display: grid; place-items: center; background: var(--ink); color: var(--bg); font-weight: 800; font-size: 16px; transform: rotate(-7deg); }
+  .who { margin: 0; display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; line-height: 1.35; }
+  .name { font-weight: 750; font-size: 15px; }
+  .bio { font-size: 13px; color: var(--muted); }
+  /* links sit on their own line, aligned with the name (40px avatar + 14px gap) */
+  .links { display: flex; flex-wrap: wrap; gap: 2px; flex-basis: 100%; margin: -4px 0 0 44px; padding: 0; list-style: none; }
+  .links a, .footer-social a {
+    display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 8px;
+    font-size: 13px; font-weight: 650; text-decoration: none; color: var(--ink-2);
+  }
+  .links a:hover { background: var(--hover); color: var(--ink); }
+  .footer-social { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 18px 0 0 -10px; padding: 0; list-style: none; }
+  .footer-social a { color: #e3e8de; }
+  .footer-social a:hover { background: rgb(255 255 255 / 0.08); }
+</style>

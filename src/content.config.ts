@@ -18,6 +18,14 @@ const projects = defineCollection({
     url: z.url().optional(),
     /** Last meaningful update, e.g. 2026-11-20. Shown when set. */
     updated: z.coerce.date().optional(),
+    /** One line about what broke (and how it got fixed). Shown as "Oops: …". */
+    oops: z.string().optional(),
+    /** Dated notes; together they form the Field notes changelog on the home page. */
+    log: z.array(z.object({ date: z.coerce.date(), note: z.string() })).default([]),
+    /** Screenshot in /public, e.g. '/shots/little-world.png' (about 1200x800). */
+    image: z.string().optional(),
+    /** Describe the screenshot for screen readers. Required for a useful image. */
+    imageAlt: z.string().optional(),
     /** Show this project in the hero's featured card. If several are set, the lowest `order` wins. */
     featured: z.boolean().default(false),
     /** Placeholder entry: shows the "placeholder" note on the home page. */

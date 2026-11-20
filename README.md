@@ -25,13 +25,26 @@ tags: [Tool, Web]
 order: 7                # position in the index, shown as the entry number
 url: https://my-thing.oopslab.xyz   # omit while it isn't public (shows "soon")
 updated: 2026-11-20     # optional, shown as "Updated Nov 2026"
-featured: true          # optional: show it in the hero's "SPECIMEN" card (lowest order wins)
+featured: true          # optional: show it in the hero's featured card (lowest order wins)
+oops: "v1 crashed Safari. v2 fixed it by deleting half the code."   # optional "what broke" line
+log:                    # optional dated notes; all projects' notes form the Field notes changelog
+  - date: 2026-11-20
+    note: "Shipped the first version."
+image: /shots/my-thing.png   # optional screenshot in public/ (3:2, ~1200x800); sits tilted, straightens on hover
+imageAlt: "The My Thing editor with three colour swatches"
 ---
 ```
 
 Drop `sample: true` once an entry is real (the placeholder note disappears when no samples remain).
-Status filters only appear for statuses that have entries, and a search box appears once there are more than 12.
+Status filters appear once there are more than 8 projects, and a search box once there are more than 12.
+Hearts only show on projects with a `url`, and their count only once it reaches 5.
+Field notes (and its nav link) only appear when at least one project has a `log` entry.
 Don't rename a file after launch: its name is the key for its love count.
+
+## Your name and links
+
+Edit `src/site.config.ts`: name, one-line bio, optional avatar (`/avatar.jpg` in `public/`), and social links.
+They show in the hero byline and the footer. Empty fields are hidden.
 
 ## Develop
 

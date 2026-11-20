@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, tagline, status, tags, order, url, updated } = project.data;
+const { title, tagline, status, tags, order, url, updated, oops, image, imageAlt } = project.data;
 
 const statusLabel = { live: 'Live', testing: 'Testing', building: 'Building', archived: 'Archived' }[status];
 const search = [title, tagline, status, ...tags].join(' ').toLowerCase();
@@ -15,13 +15,14 @@ const num = String(order).padStart(2, '0');
 const updatedLabel = updated?.toLocaleDateString('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<li class:list={['entry', { linked: !!url }]} data-status={status} data-search={search}>
+<li class:list={['entry', { linked: !!url, 'has-shot': !!image }]} id={`p-${project.id}`} data-status={status} data-search={search}>
   <span class="num" aria-hidden="true">{num}</span>
   <div class="main">
     <h3 class="title">
       {url ? <a class="stretch" href={url}>{title}</a> : title}
     </h3>
     <p class="desc">{tagline}</p>
+    {oops && <p class="oops"><span>Oops:</span> {oops.replace(/^Oops:\s*/i, '')}</p>}
     {
       (tags.length > 0 || updatedLabel) && (
         <div class="meta">
@@ -31,10 +32,17 @@ const updatedLabel = updated?.toLocaleDateString('en', { month: 'short', year: '
       )
     }
   </div>
-  <span class="status"><span class="dot" data-s={status}></span>{statusLabel}</span>
+  {image && <img class="shot" src={image} alt={imageAlt ?? ''} width="160" height="106" loading="lazy" decoding="async" />}
+  <span class:list={['status', status]}>{statusLabel}</span>
   <div class="actions">
-    <LoveButton slug={project.id} title={title} />
-    {url ? <span class="go" aria-hidden="true">↗</span> : <span class="soon">soon</span>}
+    {url ? (
+      <>
+        <LoveButton slug={project.id} title={title} />
+        <span class="go" aria-hidden="true">↗</span>
+      </>
+    ) : (
+      <span class="soon">soon</span>
+    )}
   </div>
 </li>
 
@@ -42,15 +50,17 @@ const updatedLabel = updated?.toLocaleDateString('en', { month: 'short', year: '
   .entry {
     position: relative;
     display: grid;
-    grid-template-columns: 2.75rem minmax(0, 1fr) 8rem 9.5rem;
+    grid-template-columns: 2.75rem minmax(0, 1fr) 7rem 8.5rem;
     gap: 4px 24px;
     align-items: start;
-    padding: 22px 14px;
+    padding: 24px 14px;
     margin-inline: -14px;
     border-bottom: 1px solid var(--line);
     border-radius: 12px;
+    scroll-margin-top: 80px;
     transition: background 0.15s;
   }
+  .entry.has-shot { grid-template-columns: 2.75rem minmax(0, 1fr) 10rem 7rem 8.5rem; }
   .entry[hidden] { display: none; }
   @media (hover: hover) { .entry.linked:hover { background: var(--hover); } }
   .entry:has(.stretch:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
@@ -58,27 +68,39 @@ const updatedLabel = updated?.toLocaleDateString('en', { month: 'short', year: '
   .entry:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
   .entry:focus:not(:focus-visible) { outline: none; }
 
-  .num { font: 500 13px/1.9 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
-  .title { margin: 0; font-size: 1.25rem; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; }
+  .num { font-family: var(--display); font-style: italic; font-size: 15px; line-height: 1.75; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .title { margin: 0; font-size: 1.3125rem; line-height: 1.3; font-weight: 750; letter-spacing: -0.02em; }
   .stretch { text-decoration: none; }
   .stretch:focus-visible { outline: none; }
   .stretch::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
-  .entry.linked:hover .stretch { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-  .desc { margin: 4px 0 0; max-width: 62ch; color: var(--ink-2); }
-  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 12px; }
-  .tag { padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; font: 500 12px/1 var(--mono); color: var(--muted); }
-  .updated { font: 500 12px/1 var(--mono); color: var(--muted); }
+  @media (hover: hover) { .entry.linked:hover .stretch { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; } }
+  .desc { margin: 4px 0 0; max-width: 60ch; color: var(--ink-2); }
+  .oops { margin: 8px 0 0; max-width: 60ch; font-size: 14px; color: var(--ink-2); }
+  .oops span { font-family: var(--display); font-style: italic; font-weight: 600; color: var(--ink); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 12px; }
+  .tag, .updated { font-size: 13px; color: var(--muted); }
+  .tag + .tag::before { content: '·'; margin-right: 14px; margin-left: -10px; }
 
-  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 550; line-height: 1.9; color: var(--ink-2); }
-  .actions { display: flex; align-items: center; justify-content: end; gap: 10px; }
+  /* the motif: screenshots sit tilted and straighten when you reach them */
+  .shot {
+    width: 160px; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+    border: 1.5px solid var(--ink); border-radius: 8px; background: var(--surface);
+    transform: rotate(var(--tilt)); transition: transform 0.25s;
+  }
+  @media (hover: hover) { .entry:hover .shot { transform: rotate(0deg); } }
+  .entry:focus-within .shot { transform: rotate(0deg); }
+
+  .status { font-size: 14px; font-weight: 600; line-height: 1.9; color: var(--ink-2); }
+  .status.archived { color: var(--muted); font-style: italic; }
+  .actions { display: flex; align-items: center; justify-content: end; gap: 10px; min-height: 40px; }
   .go { display: grid; place-items: center; width: 40px; height: 40px; font-size: 18px; color: var(--ink-2); }
   .entry.linked:hover .go { color: var(--ink); }
-  .soon { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .soon { font-size: 13px; color: var(--muted); white-space: nowrap; line-height: 1.9; }
 
   @media (max-width: 900px) {
-    .entry {
+    .entry, .entry.has-shot {
       grid-template-columns: auto minmax(0, 1fr);
-      grid-template-areas: 'num status' 'main main' 'actions actions';
+      grid-template-areas: 'num status' 'main main' 'shot shot' 'actions actions';
       gap: 6px 12px;
       padding: 20px 0;
       margin-inline: 0;
@@ -87,6 +109,7 @@ const updatedLabel = updated?.toLocaleDateString('en', { month: 'short', year: '
     .num { grid-area: num; }
     .status { grid-area: status; justify-self: end; }
     .main { grid-area: main; }
-    .actions { grid-area: actions; justify-content: space-between; margin-top: 8px; }
+    .shot { grid-area: shot; width: min(100%, 320px); margin-top: 10px; }
+    .actions { grid-area: actions; justify-content: space-between; margin-top: 4px; min-height: 0; }
   }
 </style>

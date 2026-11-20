@@ -47,6 +47,8 @@ const { slug, title } = Astro.props;
 
 <script>
   const KEY = 'oopslab:loved';
+  /** Below this, a count reads as "nobody's here", so only the heart is shown. */
+  const MIN_VISIBLE = 5;
 
   function readLoved(): Set<string> {
     try {
@@ -70,7 +72,7 @@ const { slug, title } = Astro.props;
   function paint(btn: HTMLButtonElement) {
     const slug = btn.dataset.love!;
     const on = loved.has(slug);
-    const has = slug in counts;
+    const has = slug in counts && counts[slug] >= MIN_VISIBLE;
     const n = counts[slug] ?? 0;
     btn.setAttribute('aria-pressed', String(on));
     btn.title = on ? 'Loved' : 'Love this';
@@ -81,7 +83,7 @@ const { slug, title } = Astro.props;
   buttons.forEach(paint);
 
   // If the API is unreachable (e.g. `astro dev` without the Worker) the hearts still render, just without counts.
-  fetch('/api/loves')
+  if (buttons.length) fetch('/api/loves')
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((data: { loves: Record<string, number> }) => {
       buttons.forEach((b) => {

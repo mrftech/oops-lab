@@ -3,33 +3,44 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import FeaturedProject from '../components/FeaturedProject.astro';
+import Byline from '../components/Byline.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featured = projects.find((p) => p.data.featured);
 const total = projects.length;
 const hasSamples = projects.some((p) => p.data.sample);
 const label = hasSamples ? 'example experiments' : 'experiments';
-const showSearch = total > 12;
 
+// Furniture only when it earns its place.
+const showFilters = total > 8;
+const showSearch = total > 12;
 const filters = [
   { key: 'live', label: 'Live' },
   { key: 'testing', label: 'Testing' },
   { key: 'building', label: 'Building' },
   { key: 'archived', label: 'Archived' },
 ].filter((f) => projects.some((p) => p.data.status === f.key));
+
+// Field notes = every project's dated log, newest first.
+const notes = projects
+  .flatMap((p) => p.data.log.map((entry) => ({ ...entry, project: p })))
+  .sort((a, b) => b.date.getTime() - a.date.getTime())
+  .slice(0, 8);
+const fmt = (d: Date) => d.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <Layout>
   <section class:list={['wrap', 'hero', { 'has-featured': !!featured }]}>
     <div class="hero-copy">
-      <p class="eyebrow"><span class="star" aria-hidden="true">✳</span> WELCOME TO THE INTERNET WORKBENCH</p>
+      <p class="eyebrow">Welcome to the internet workbench</p>
       <h1>Make stuff.<br /><mark>Break stuff.</mark><br /><em>Repeat.</em></h1>
       <p class="lede">A public playground for tiny tools, strange ideas, and experiments that might just work. Some polished. Some messy. All worth trying.</p>
       <div class="buttons">
         <a class="button" href="#experiments">Explore the experiments <span aria-hidden="true">↓</span></a>
-        <button class="button ghost" id="surpriseBtn" type="button">Surprise me <span aria-hidden="true">✳</span></button>
+        <button class="button ghost" id="surpriseBtn" type="button">Surprise me</button>
       </div>
       <p class="hero-aside"><span aria-hidden="true">↳</span> Made with curiosity. Occasionally with bugs.</p>
+      <Byline />
     </div>
     {featured && <FeaturedProject project={featured} />}
   </section>
@@ -43,41 +54,38 @@ const filters = [
       <p class="section-sub">A living collection of projects in all stages of existence. Pick one, poke around, see what happens.</p>
     </div>
 
-    <div class="index-head">
-      {
-        filters.length > 1 && (
-          <div class="filters" role="group" aria-label="Filter projects by status">
-            <button class="filter" type="button" data-filter="all" aria-pressed="true">Everything</button>
-            {filters.map((f) => (
-              <button class="filter" type="button" data-filter={f.key} aria-pressed="false">
-                <span class="dot" data-s={f.key} />
-                {f.label}
-              </button>
-            ))}
-          </div>
-        )
-      }
-      {
-        showSearch && (
-          <label class="search">
-            <span aria-hidden="true">⌕</span>
-            <input type="search" id="search" placeholder="Find an experiment..." aria-label="Search experiments" autocomplete="off" />
-          </label>
-        )
-      }
-    </div>
+    {
+      (showFilters || showSearch) && (
+        <div class="index-head">
+          {showFilters && filters.length > 1 && (
+            <div class="filters" role="group" aria-label="Filter projects by status">
+              <button class="filter" type="button" data-filter="all" aria-pressed="true">Everything</button>
+              {filters.map((f) => (
+                <button class="filter" type="button" data-filter={f.key} aria-pressed="false">{f.label}</button>
+              ))}
+            </div>
+          )}
+          {showSearch && (
+            <label class="search">
+              <span aria-hidden="true">⌕</span>
+              <input type="search" id="search" placeholder="Find an experiment..." aria-label="Search experiments" autocomplete="off" />
+            </label>
+          )}
+        </div>
+      )
+    }
     <p class="count" id="count" data-label={label} aria-live="polite">{total} {label}</p>
 
     <ol class="log" id="log">
       {projects.map((project) => <ProjectRow project={project} />)}
     </ol>
-    <p class="empty" id="empty" hidden>Nothing on this shelf. Try another search or filter <span aria-hidden="true">✳</span></p>
-    {hasSamples && <p class="note"><span aria-hidden="true">✳</span> Some entries are illustrative placeholders, not real deployments yet.</p>}
+    <p class="empty" id="empty" hidden>Nothing on this shelf. Try another search or filter.</p>
+    {hasSamples && <p class="note">Some entries are illustrative placeholders, not real deployments yet.</p>}
   </section>
 
   <section class="wrap principle" id="about">
     <div class="big-note">
-      <p class="eyebrow">THE LAB'S ONE RULE</p>
+      <p class="eyebrow">The lab's one rule</p>
       <blockquote>It's only a bad idea until you try it.</blockquote>
       <p class="note-footer">— probably someone at 2:37am</p>
     </div>
@@ -86,29 +94,38 @@ const filters = [
       <h2>Proof that curiosity beats perfection.</h2>
       <p>Not a polished portfolio pretending everything worked on the first try. OopsLab is a public workbench: a place to make, test, break, document, and occasionally stumble into something genuinely useful.</p>
       <ol class="manifesto">
-        <li><span aria-hidden="true">01/</span> Make things you wish existed.</li>
-        <li><span aria-hidden="true">02/</span> Show the experiments, not just the trophies.</li>
-        <li><span aria-hidden="true">03/</span> Leave the door open for the next idea.</li>
+        <li><span aria-hidden="true">01</span> Make things you wish existed.</li>
+        <li><span aria-hidden="true">02</span> Show the experiments, not just the trophies.</li>
+        <li><span aria-hidden="true">03</span> Leave the door open for the next idea.</li>
       </ol>
     </div>
   </section>
 
-  <section class="notes" id="notes">
-    <div class="wrap notes-grid">
-      <div>
-        <p class="section-kicker">Field notes</p>
-        <h2>Even the mistakes<br />make the cut.</h2>
-        <p class="section-sub">Every experiment has a story. Short updates on what shipped, what failed, and what surprised me. A lab notebook, not a press release.</p>
-        <a href="#experiments" class="button ghost small">Back to experiments <span aria-hidden="true">↑</span></a>
-      </div>
-      <div class="note-card">
-        <p class="eyebrow">SAMPLE FIELD NOTE / 000</p>
-        <h3>Small experiments are easier to start. That's the whole point.</h3>
-        <p>In a real note: the question, what I built, what surprised me, and what I'd do differently.</p>
-        <p class="tiny-label">SAMPLE ENTRY · REAL NOTES COMING SOON</p>
-      </div>
-    </div>
-  </section>
+  {
+    notes.length > 0 && (
+      <section class="notes" id="notes" aria-labelledby="notes-title">
+        <div class="wrap notes-grid">
+          <div>
+            <p class="section-kicker">Field notes</p>
+            <h2 id="notes-title">Even the mistakes<br />make the cut.</h2>
+            <p class="section-sub">Every experiment has a story. Short updates on what shipped, what failed, and what surprised me. A lab notebook, not a press release.</p>
+            <a href="#experiments" class="button ghost small">Back to experiments <span aria-hidden="true">↑</span></a>
+          </div>
+          <ol class="changelog">
+            {notes.map((n) => (
+              <li>
+                <time datetime={n.date.toISOString().slice(0, 10)}>{fmt(n.date)}</time>
+                <p class="what">
+                  {n.project.data.url ? <a href={n.project.data.url}>{n.project.data.title}</a> : <b>{n.project.data.title}</b>}
+                  {' — '}{n.note}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
 </Layout>
 
 <script>

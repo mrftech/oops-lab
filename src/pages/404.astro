@@ -1,12 +1,44 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+
+// The joke: a broken link is in good company. List the lab's other breakages.
+const broke = (await getCollection('projects'))
+  .filter((p) => p.data.oops)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 5);
 ---
 
 <Layout title="Oops — nothing here · OopsLab" description="This page doesn't exist. Which is, fittingly, an oops.">
   <section class="wrap lost">
     <p class="code" aria-hidden="true">404</p>
     <h1 class="sr-only">Page not found</h1>
-    <p>Oops. That page wandered off. It happens in a lab; at least this one is a good one for the museum.</p>
+    <p class="lead">Oops. That page wandered off. It happens in a lab; at least this one is a good one for the museum.</p>
     <a class="button" href="/">Back to the lab <span aria-hidden="true">→</span></a>
+
+    {
+      broke.length > 0 && (
+        <div class="broke">
+          <h2>It's in good company.</h2>
+          <ol class="changelog">
+            {broke.map((p) => (
+              <li>
+                <span class="sr-only">Project:</span>
+                <b class="who">{p.data.title}</b>
+                <p class="what">{p.data.oops!.replace(/^Oops:\s*/i, '')}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )
+    }
   </section>
 </Layout>
+
+<style>
+  .broke .changelog li { grid-template-columns: 10rem minmax(0, 1fr); }
+  .who { font-weight: 700; }
+  @media (max-width: 680px) {
+    .broke .changelog li { grid-template-columns: 1fr; }
+  }
+</style>
