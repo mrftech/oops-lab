@@ -88,7 +88,7 @@ button, input { font: inherit; color: inherit; }
   background: var(--accent); color: var(--accent-ink); font-size: 21px; font-weight: 900; line-height: 1;
   transition: transform 0.2s;
 }
-.wordmark:hover .mark { transform: rotate(-14deg); }
+@media (hover: hover) { .wordmark:hover .mark { transform: rotate(-14deg); } }
 .word { font-size: 25px; font-weight: 500; letter-spacing: -0.06em; line-height: 1; }
 .word b { font-weight: 900; }
 .dot-end { color: var(--muted); font-weight: 900; }
@@ -104,7 +104,7 @@ button, input { font: inherit; color: inherit; }
   border: 1.5px solid var(--ink); border-radius: 999px; background: var(--surface);
   font-size: 12px; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; text-decoration: none;
 }
-.header-cta:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-ink); }
+@media (hover: hover) { .header-cta:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-ink); } }
 .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 25%, transparent); }
 
 /* ---------- shared type ---------- */
@@ -123,7 +123,7 @@ mark { background: var(--accent); color: var(--accent-ink); padding: 0 0.08em; b
   font-size: 14px; font-weight: 800; text-decoration: none; cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s;
 }
-.button:hover { transform: translateY(-2px); box-shadow: 3px 4px 0 var(--accent-ink); }
+@media (hover: hover) { .button:hover { transform: translateY(-2px); box-shadow: 3px 4px 0 var(--accent-ink); } }
 .button.ghost { background: var(--surface); color: var(--ink); }
 .button.small { min-height: 44px; padding: 0 16px; font-size: 13px; }
 

@@ -26,7 +26,7 @@ const filters = [
       <h1>Make stuff.<br /><mark>Break stuff.</mark><br /><em>Repeat.</em></h1>
       <p class="lede">A public playground for tiny tools, strange ideas, and experiments that might just work. Some polished. Some messy. All worth trying.</p>
       <div class="buttons">
-        <a class="button" href="#experiments">Explore the experiments <span aria-hidden="true">↗</span></a>
+        <a class="button" href="#experiments">Explore the experiments <span aria-hidden="true">↓</span></a>
         <button class="button ghost" id="surpriseBtn" type="button">Surprise me <span aria-hidden="true">✳</span></button>
       </div>
       <p class="hero-aside"><span aria-hidden="true">↳</span> Made with curiosity. Occasionally with bugs.</p>
@@ -99,7 +99,7 @@ const filters = [
         <p class="section-kicker">Field notes</p>
         <h2>Even the mistakes<br />make the cut.</h2>
         <p class="section-sub">Every experiment has a story. Short updates on what shipped, what failed, and what surprised me. A lab notebook, not a press release.</p>
-        <a href="#experiments" class="button ghost small">Back to experiments <span aria-hidden="true">↗</span></a>
+        <a href="#experiments" class="button ghost small">Back to experiments <span aria-hidden="true">↑</span></a>
       </div>
       <div class="note-card">
         <p class="eyebrow">SAMPLE FIELD NOTE / 000</p>
@@ -151,8 +151,13 @@ const filters = [
     if (search) search.value = '';
     setFilter('all');
     const pick = entries[Math.floor(Math.random() * entries.length)];
-    pick.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    pick.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    // Move focus too, so keyboard and screen-reader users land on the pick, not just see a flash.
+    pick.setAttribute('tabindex', '-1');
+    pick.focus({ preventScroll: true });
     pick.classList.add('flash');
     setTimeout(() => pick.classList.remove('flash'), 1600);
+    pick.addEventListener('blur', () => pick.removeAttribute('tabindex'), { once: true });
   });
 </script>

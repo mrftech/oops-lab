@@ -36,7 +36,7 @@ const { slug, title } = Astro.props;
   .love:hover { border-color: var(--ink-2); color: var(--ink); }
   .love:active { transform: scale(0.96); }
   .heart path { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
-  .love[aria-pressed='true'] { border-color: var(--love); color: var(--ink); }
+  .love[aria-pressed='true'] { border-color: var(--love); color: var(--ink); cursor: default; }
   .love[aria-pressed='true'] .heart { color: var(--love); }
   .love[aria-pressed='true'] .heart path { fill: currentColor; }
   .n:empty { display: none; }
@@ -73,6 +73,7 @@ const { slug, title } = Astro.props;
     const has = slug in counts;
     const n = counts[slug] ?? 0;
     btn.setAttribute('aria-pressed', String(on));
+    btn.title = on ? 'Loved' : 'Love this';
     btn.querySelector<HTMLElement>('[data-count]')!.textContent = has ? String(n) : '';
     btn.setAttribute('aria-label', `Love ${btn.dataset.title}` + (has ? `, ${n} ${n === 1 ? 'love' : 'loves'}` : ''));
   }

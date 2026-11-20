@@ -67,7 +67,7 @@ const num = String(order).padStart(3, '0');
     z-index: -1;
     background: repeating-radial-gradient(circle at 70% 62%, transparent 0 38px, rgb(40 56 30 / 0.1) 39px 40px);
   }
-  .featured.linked:hover { transform: translateY(-4px); box-shadow: 12px 15px 0 var(--shadow, #d8ddd0); }
+  @media (hover: hover) { .featured.linked:hover { transform: translateY(-4px); box-shadow: 12px 15px 0 var(--shadow, #d8ddd0); } }
   .featured:has(.stretch:focus-visible) { outline: 3px solid var(--focus); outline-offset: 4px; }
 
   .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

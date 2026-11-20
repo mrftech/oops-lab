@@ -52,9 +52,11 @@ const updatedLabel = updated?.toLocaleDateString('en', { month: 'short', year: '
     transition: background 0.15s;
   }
   .entry[hidden] { display: none; }
-  .entry.linked:hover { background: var(--hover); }
+  @media (hover: hover) { .entry.linked:hover { background: var(--hover); } }
   .entry:has(.stretch:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
   .entry.flash { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+  .entry:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .entry:focus:not(:focus-visible) { outline: none; }
 
   .num { font: 500 13px/1.9 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
   .title { margin: 0; font-size: 1.25rem; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; }
@@ -73,7 +75,7 @@ const updatedLabel = updated?.toLocaleDateString('en', { month: 'short', year: '
   .entry.linked:hover .go { color: var(--ink); }
   .soon { font-size: 13px; color: var(--muted); white-space: nowrap; }
 
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     .entry {
       grid-template-columns: auto minmax(0, 1fr);
       grid-template-areas: 'num status' 'main main' 'actions actions';
