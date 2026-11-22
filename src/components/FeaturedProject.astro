@@ -8,12 +8,12 @@ interface Props {
 
 const { project } = Astro.props;
 const { title, tagline, status, tags, url, oops, image, imageAlt } = project.data;
-const statusLabel = { live: 'Live', testing: 'Testing', building: 'Building', archived: 'Archived' }[status];
+const statusLabel = { live: 'Live', testing: 'Testing', building: 'Building', archived: 'Retired' }[status];
 ---
 
 <article class:list={['featured', { linked: !!url, 'has-shot': !!image }]} aria-labelledby="featured-title">
   <div class="top">
-    <span class="label">Featured experiment</span>
+    <span class="label">Start here</span>
     <span class="status">{statusLabel}</span>
   </div>
 

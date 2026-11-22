@@ -9,7 +9,7 @@ interface Props {
 const { project } = Astro.props;
 const { title, tagline, status, tags, order, url, updated, oops, image, imageAlt } = project.data;
 
-const statusLabel = { live: 'Live', testing: 'Testing', building: 'Building', archived: 'Archived' }[status];
+const statusLabel = { live: 'Live', testing: 'Testing', building: 'Building', archived: 'Retired' }[status];
 const search = [title, tagline, status, ...tags].join(' ').toLowerCase();
 const num = String(order).padStart(2, '0');
 const updatedLabel = updated?.toLocaleDateString('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });

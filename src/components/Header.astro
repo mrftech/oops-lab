@@ -10,8 +10,8 @@ const hasNotes = (await getCollection('projects')).some((p) => p.data.log.length
     <a class="wordmark" href="/" aria-label="OopsLab home"><span class="mark" aria-hidden="true">!</span><span class="word" aria-hidden="true"><b>oops</b>lab<span class="dot-end">.</span></span></a>
     <nav class="nav" aria-label="Main navigation">
       <a href="/#experiments">Experiments</a>
-      <a href="/#about">The philosophy</a>
-      {hasNotes && <a href="/#notes">Field notes</a>}
+      <a href="/#about">About</a>
+      {hasNotes && <a href="/#notes">Notes</a>}
     </nav>
     <a href="/#experiments" class="header-cta"><span class="live-dot" aria-hidden="true"></span> The lab is open <span aria-hidden="true">↓</span></a>
   </div>

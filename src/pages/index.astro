@@ -18,7 +18,7 @@ const filters = [
   { key: 'live', label: 'Live' },
   { key: 'testing', label: 'Testing' },
   { key: 'building', label: 'Building' },
-  { key: 'archived', label: 'Archived' },
+  { key: 'archived', label: 'Retired' },
 ].filter((f) => projects.some((p) => p.data.status === f.key));
 
 // Field notes = every project's dated log, newest first.
@@ -32,14 +32,14 @@ const fmt = (d: Date) => d.toLocaleDateString('en', { day: 'numeric', month: 'sh
 <Layout>
   <section class:list={['wrap', 'hero', { 'has-featured': !!featured }]}>
     <div class="hero-copy">
-      <p class="eyebrow">Welcome to the internet workbench</p>
+      <p class="eyebrow">Welcome to the workbench</p>
       <h1>Make stuff.<br /><mark>Break stuff.</mark><br /><em>Repeat.</em></h1>
-      <p class="lede">A public playground for tiny tools, strange ideas, and experiments that might just work. Some polished. Some messy. All worth trying.</p>
+      <p class="lede">I build small tools and odd ideas in public. Some work. Some break. All of them stay up.</p>
       <div class="buttons">
-        <a class="button" href="#experiments">Explore the experiments <span aria-hidden="true">↓</span></a>
+        <a class="button" href="#experiments">See the experiments <span aria-hidden="true">↓</span></a>
         <button class="button ghost" id="surpriseBtn" type="button">Surprise me</button>
       </div>
-      <p class="hero-aside"><span aria-hidden="true">↳</span> Made with curiosity. Occasionally with bugs.</p>
+      <p class="hero-aside"><span aria-hidden="true">↳</span> Made with curiosity, and for fun. Bugs included.</p>
       <Byline />
     </div>
     {featured && <FeaturedProject project={featured} />}
@@ -48,10 +48,10 @@ const fmt = (d: Date) => d.toLocaleDateString('en', { day: 'numeric', month: 'sh
   <section class="wrap index" id="experiments" aria-labelledby="shelf-title">
     <div class="section-top">
       <div>
-        <p class="section-kicker">The experiment shelf</p>
+        <p class="section-kicker">The shelf</p>
         <h2 id="shelf-title">Fresh from the lab.</h2>
       </div>
-      <p class="section-sub">A living collection of projects in all stages of existence. Pick one, poke around, see what happens.</p>
+      <p class="section-sub">Every project lives here, done or not. Pick one. Poke around. See what happens.</p>
     </div>
 
     {
@@ -79,8 +79,8 @@ const fmt = (d: Date) => d.toLocaleDateString('en', { day: 'numeric', month: 'sh
     <ol class="log" id="log">
       {projects.map((project) => <ProjectRow project={project} />)}
     </ol>
-    <p class="empty" id="empty" hidden>Nothing on this shelf. Try another search or filter.</p>
-    {hasSamples && <p class="note">Some entries are illustrative placeholders, not real deployments yet.</p>}
+    <p class="empty" id="empty" hidden>Nothing here. Try another filter.</p>
+    {hasSamples && <p class="note">Some of these are examples. Real projects are coming.</p>}
   </section>
 
   <section class="wrap principle" id="about">
@@ -90,13 +90,13 @@ const fmt = (d: Date) => d.toLocaleDateString('en', { day: 'numeric', month: 'sh
       <p class="note-footer">— probably someone at 2:37am</p>
     </div>
     <div class="principle-copy">
-      <p class="section-kicker">Why OopsLab exists</p>
-      <h2>Proof that curiosity beats perfection.</h2>
-      <p>Not a polished portfolio pretending everything worked on the first try. OopsLab is a public workbench: a place to make, test, break, document, and occasionally stumble into something genuinely useful.</p>
+      <p class="section-kicker">Why I built OopsLab</p>
+      <h2>Done beats perfect.</h2>
+      <p>This is not a neat portfolio where everything worked the first time. It is a public workbench. I make things here. I test them. I break them. Now and then, one turns out useful.</p>
       <ol class="manifesto">
-        <li><span aria-hidden="true">01</span> Make things you wish existed.</li>
-        <li><span aria-hidden="true">02</span> Show the experiments, not just the trophies.</li>
-        <li><span aria-hidden="true">03</span> Leave the door open for the next idea.</li>
+        <li><span aria-hidden="true">01</span> Make the thing you wish you had.</li>
+        <li><span aria-hidden="true">02</span> Show the tries, not just the wins.</li>
+        <li><span aria-hidden="true">03</span> Ship it. Then fix it.</li>
       </ol>
     </div>
   </section>
@@ -106,9 +106,9 @@ const fmt = (d: Date) => d.toLocaleDateString('en', { day: 'numeric', month: 'sh
       <section class="notes" id="notes" aria-labelledby="notes-title">
         <div class="wrap notes-grid">
           <div>
-            <p class="section-kicker">Field notes</p>
+            <p class="section-kicker">Notes</p>
             <h2 id="notes-title">Even the mistakes<br />make the cut.</h2>
-            <p class="section-sub">Every experiment has a story. Short updates on what shipped, what failed, and what surprised me. A lab notebook, not a press release.</p>
+            <p class="section-sub">Every project has a story. Here I write what I shipped, what broke, and what surprised me. It's a notebook, not an ad.</p>
             <a href="#experiments" class="button ghost small">Back to experiments <span aria-hidden="true">↑</span></a>
           </div>
           <ol class="changelog">

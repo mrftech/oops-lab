@@ -13,13 +13,13 @@ const broke = (await getCollection('projects'))
   <section class="wrap lost">
     <p class="code" aria-hidden="true">404</p>
     <h1 class="sr-only">Page not found</h1>
-    <p class="lead">Oops. That page wandered off. It happens in a lab; at least this one is a good one for the museum.</p>
+    <p class="lead">Oops. This page is gone. That happens in a lab.</p>
     <a class="button" href="/">Back to the lab <span aria-hidden="true">→</span></a>
 
     {
       broke.length > 0 && (
         <div class="broke">
-          <h2>It's in good company.</h2>
+          <h2>It's not the only thing that broke.</h2>
           <ol class="changelog">
             {broke.map((p) => (
               <li>
