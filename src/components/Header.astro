@@ -13,6 +13,5 @@ const hasNotes = (await getCollection('projects')).some((p) => p.data.log.length
       <a href="/#about">About</a>
       {hasNotes && <a href="/#notes">Notes</a>}
     </nav>
-    <a href="/#experiments" class="header-cta"><span class="live-dot" aria-hidden="true"></span> The lab is open <span aria-hidden="true">↓</span></a>
   </div>
 </header>

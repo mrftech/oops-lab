@@ -89,13 +89,6 @@ button, input { font: inherit; color: inherit; }
 .nav { display: flex; gap: 2px; }
 .nav a { padding: 10px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; color: var(--ink-2); }
 .nav a:hover { background: var(--hover); color: var(--ink); }
-.header-cta {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px;
-  border: 1.5px solid var(--ink); border-radius: 999px;
-  font-size: 13px; font-weight: 700; white-space: nowrap; text-decoration: none;
-}
-@media (hover: hover) { .header-cta:hover { background: var(--ink); color: var(--bg); } }
-.live-dot { width: 7px; height: 7px; border-radius: 50%; background: #3aa865; }
 
 /* ---------- shared type ---------- */
 h1, h2, .display {
@@ -221,10 +214,9 @@ h1 em { font-style: normal; font-weight: 300; color: var(--muted); }
   .big-note { min-height: 260px; }
 }
 @media (max-width: 680px) {
-  .bar { flex-wrap: wrap; padding: 12px 0 10px; row-gap: 8px; }
-  .nav { order: 3; width: 100%; margin-left: -8px; }
+  .bar { gap: 0 8px; flex-wrap: wrap; }
+  .nav { margin-right: -8px; }
   .nav a { padding: 8px; font-size: 13px; }
-  .header-cta { font-size: 12px; padding: 0 12px; min-height: 36px; }
   .section-top { display: block; }
   .section-sub { margin-top: 14px; }
   .search { width: 100%; }
