@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------
    OopsLab design tokens
-   One accent (lime). One display face (Fraunces). One motif: things sit
+   One accent (lime). One display face (Bricolage Grotesque). One motif: things sit
    slightly tilted, like the logo's "!", and straighten when you reach them.
    ------------------------------------------------------------------ */
 :root {
@@ -21,7 +21,7 @@
   --focus: #3d5afe;
 
   --sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --display: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --tilt: -2deg;
@@ -101,11 +101,11 @@ button, input { font: inherit; color: inherit; }
 h1, h2, .display {
   font-family: var(--display);
   font-optical-sizing: auto;
-  font-variation-settings: 'SOFT' 50, 'WONK' 1;
+ 
 }
 .eyebrow { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
 .section-kicker { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--muted); }
-h2 { margin: 0; font-size: clamp(2.125rem, 4.4vw, 3.5rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 750; }
+h2 { margin: 0; font-size: clamp(2.125rem, 4.4vw, 3.5rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 800; }
 .section-sub { margin: 0; max-width: 40ch; font-size: 15px; line-height: 1.65; color: var(--ink-2); }
 mark { background: var(--accent); color: var(--accent-ink); padding: 0 0.08em; border-radius: 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
@@ -127,10 +127,10 @@ mark { background: var(--accent); color: var(--accent-ink); padding: 0 0.08em; b
 .hero .eyebrow { margin-bottom: 18px; }
 h1 {
   margin: 0;
-  font-size: clamp(3.25rem, 8vw, 6.75rem); line-height: 0.9; letter-spacing: -0.04em; font-weight: 800;
+  font-size: clamp(2.75rem, 6.4vw, 5.5rem); line-height: 1.02; letter-spacing: -0.045em; font-weight: 800;
 }
-h1 mark { padding: 0 0.08em; }
-h1 em { font-style: italic; font-weight: 400; color: var(--muted); }
+h1 mark { padding: 0 0.08em; white-space: nowrap; }
+h1 em { font-style: normal; font-weight: 300; color: var(--muted); }
 .lede { margin: 26px 0 24px; max-width: 46ch; font-size: clamp(1.0625rem, 1.6vw, 1.1875rem); line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
 .hero-aside { margin: 20px 0 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
 .hero.has-featured { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: clamp(32px, 5vw, 64px); }
@@ -175,15 +175,15 @@ h1 em { font-style: italic; font-weight: 400; color: var(--muted); }
 @media (hover: hover) { .big-note:hover { transform: rotate(0deg); } }
 .big-note .eyebrow { color: var(--accent-ink); opacity: 0.8; }
 .big-note blockquote {
-  margin: 32px 0 0; font-family: var(--display); font-variation-settings: 'SOFT' 50, 'WONK' 1;
+  margin: 32px 0 0; font-family: var(--display);
   font-size: clamp(2.125rem, 3.8vw, 3.375rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 750;
 }
-.note-footer { margin: auto 0 0; padding-top: 28px; text-align: right; font-size: 14px; font-style: italic; }
+.note-footer { margin: auto 0 0; padding-top: 28px; text-align: right; font-size: 14px; }
 .principle-copy { padding-top: 8px; }
 .principle-copy > p { margin: 20px 0 0; max-width: 56ch; font-size: 17px; line-height: 1.7; color: var(--ink-2); }
 .manifesto { list-style: none; margin: 28px 0 0; padding: 0; counter-reset: m; }
 .manifesto li { display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 16px; font-weight: 650; }
-.manifesto li span { font-family: var(--display); font-style: italic; font-weight: 500; color: var(--muted); min-width: 2.2ch; }
+.manifesto li span { font-family: var(--display); font-weight: 600; color: var(--muted); min-width: 2.2ch; }
 
 /* ---------- field notes (changelog) ---------- */
 .notes { border-top: 1px solid var(--line); padding: clamp(64px, 8vw, 96px) 0; scroll-margin-top: 16px; }
@@ -200,8 +200,8 @@ h1 em { font-style: italic; font-weight: 400; color: var(--muted); }
 /* ---------- footer ---------- */
 .site-footer { background: #1c231e; color: #e9eee6; padding: 52px 0 28px; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 28px 40px; }
-.footer-title { font-family: var(--display); font-variation-settings: 'SOFT' 50, 'WONK' 1; font-size: clamp(2.125rem, 4vw, 2.75rem); font-weight: 750; letter-spacing: -0.03em; line-height: 1; }
-.footer-title span { color: var(--accent); font-style: italic; }
+.footer-title { font-family: var(--display); font-size: clamp(2.125rem, 4vw, 2.75rem); font-weight: 750; letter-spacing: -0.03em; line-height: 1; }
+.footer-title span { color: var(--accent); }
 .footer-caption { margin: 12px 0 0; max-width: 40ch; font-size: 14px; line-height: 1.55; color: #b8c2b5; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; font-weight: 700; }
 .footer-links a { padding: 6px 0; text-decoration: none; color: #e3e8de; }
@@ -210,7 +210,7 @@ h1 em { font-style: italic; font-weight: 400; color: var(--muted); }
 
 /* ---------- 404 ---------- */
 .lost { padding: clamp(64px, 10vw, 120px) 0; }
-.lost .code { margin: 0; font-family: var(--display); font-variation-settings: 'SOFT' 50, 'WONK' 1; font-size: clamp(6rem, 20vw, 13rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; display: inline-block; transform: rotate(var(--tilt)); }
+.lost .code { margin: 0; font-family: var(--display); font-size: clamp(6rem, 20vw, 13rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; display: inline-block; transform: rotate(var(--tilt)); }
 .lost .lead { max-width: 44ch; margin: 18px 0 28px; font-size: 1.125rem; color: var(--ink-2); }
 .lost .broke { margin-top: 56px; max-width: 640px; }
 .lost .broke h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 8px; }
