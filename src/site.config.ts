@@ -5,7 +5,7 @@
 export const author = {
   name: 'Tawhid Maruf',
   /** One specific line about what you make. Keep it short. */
-  bio: 'Builds small tools and odd experiments for the web.',
+  bio: 'Born curious. Builds things to find out what happens.',
   /** Optional photo or avatar in /public, e.g. '/avatar.jpg' (square, at least 96x96). */
   avatar: '/avatar.png',
   /** Shown in this order. Remove any you don't use. */
