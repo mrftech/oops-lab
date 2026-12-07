@@ -26,13 +26,13 @@ const updatedLabel = updated?.toLocaleDateString('en', { month: 'short', year: '
     {
       (tags.length > 0 || updatedLabel) && (
         <div class="meta">
-          {tags.map((t) => <span class="tag">{t}</span>)}
+          {tags.length > 0 && <span class="tag">{tags.join(' · ')}</span>}
           {updatedLabel && <span class="updated">Updated {updatedLabel}</span>}
         </div>
       )
     }
   </div>
-  {image && <img class="shot" src={image} alt={imageAlt ?? ''} width="160" height="106" loading="lazy" decoding="async" />}
+  {image && <img class="shot" src={image} alt={imageAlt ?? ''} width="160" height="100" loading="lazy" decoding="async" />}
   <span class:list={['status', status]}>{statusLabel}</span>
   <div class="actions">
     {url ? (
@@ -79,11 +79,10 @@ const updatedLabel = updated?.toLocaleDateString('en', { month: 'short', year: '
   .oops span { font-family: var(--display); font-weight: 700; color: var(--ink); }
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 12px; }
   .tag, .updated { font-size: 13px; color: var(--muted); }
-  .tag + .tag::before { content: '·'; margin-right: 14px; margin-left: -10px; }
 
   /* the motif: screenshots sit tilted and straighten when you reach them */
   .shot {
-    width: 160px; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+    width: 160px; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top;
     border: 1.5px solid var(--ink); border-radius: 8px; background: var(--surface);
     transform: rotate(var(--tilt)); transition: transform 0.25s;
   }
@@ -110,6 +109,6 @@ const updatedLabel = updated?.toLocaleDateString('en', { month: 'short', year: '
     .status { grid-area: status; justify-self: end; }
     .main { grid-area: main; }
     .shot { grid-area: shot; width: min(100%, 320px); margin-top: 10px; }
-    .actions { grid-area: actions; justify-content: space-between; margin-top: 4px; min-height: 0; }
+    .actions { grid-area: actions; justify-content: space-between; margin-top: 14px; min-height: 0; }
   }
 </style>
