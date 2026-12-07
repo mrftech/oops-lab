@@ -1,13 +1,15 @@
 ---
-title: Little World
-tagline: What if a little corner of the internet felt like its own tiny planet?
+title: LittleWorld
+tagline: A calm, offline playground for children aged 2 to 5, in English and Bangla. No ads, no accounts, no scores.
 status: live
-tags: [Interactive, Web]
+tags: [Kids, Offline, Web app]
 order: 1
 featured: true
-oops: "Example: the first globe spun so fast it made people seasick. Slowed it down 80%."
+url: https://little-world.oopslab.xyz
+oops: "My three-year-old twin boys kept taking over my desk and hammering every key. So I built them a world where they can't break anything."
 log:
-  - date: 2026-11-18
-    note: "Example entry: slowed the globe down after the seasickness reports."
-sample: true
+  - date: 2026-12-07
+    note: "Now live at little-world.oopslab.xyz."
+image: /shots/little-world.jpg
+imageAlt: "The LittleWorld welcome screen"
 ---
