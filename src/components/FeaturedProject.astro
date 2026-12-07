@@ -75,7 +75,10 @@ const statusLabel = { live: 'Live', testing: 'Testing', building: 'Building', ar
     position: absolute;
     inset: -40%;
     z-index: -1;
-    background: repeating-radial-gradient(circle at 70% 62%, transparent 0 38px, rgb(40 56 30 / 0.09) 39px 40px);
+    background: repeating-radial-gradient(circle at 88% 92%, transparent 0 38px, rgb(40 56 30 / 0.06) 39px 40px);
+    /* keep the rings to the bottom corner so they never sit behind the text */
+    -webkit-mask-image: radial-gradient(circle at 80% 85%, #000 0, transparent 38%);
+    mask-image: radial-gradient(circle at 80% 85%, #000 0, transparent 38%);
   }
   /* the motif: it straightens when you reach it */
   @media (hover: hover) { .featured:hover { transform: rotate(0deg); } }
