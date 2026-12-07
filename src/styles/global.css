@@ -154,6 +154,7 @@ h1 em { font-style: normal; font-weight: 300; color: var(--muted); }
 .log { list-style: none; margin: 0; padding: 0; }
 .empty { margin: 0; padding: 40px 0; text-align: center; color: var(--muted); border-bottom: 1px solid var(--line); }
 .note { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
+.more { margin: 0; padding: 28px 0; border-bottom: 1px dashed var(--line-strong); font-family: var(--display); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--muted); }
 
 /* ---------- philosophy ---------- */
 .principle {

@@ -9,7 +9,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 const featured = projects.find((p) => p.data.featured);
 const total = projects.length;
 const hasSamples = projects.some((p) => p.data.sample);
-const label = hasSamples ? 'example experiments' : 'experiments';
+const noun = total === 1 ? 'experiment' : 'experiments';
+const label = hasSamples ? `example ${noun}` : noun;
 
 // Furniture only when it earns its place.
 const showFilters = total > 8;
@@ -81,6 +82,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en', { day: 'numeric', month: 'sh
     </ol>
     <p class="empty" id="empty" hidden>Nothing here. Try another filter.</p>
     {hasSamples && <p class="note">Some of these are examples. Real projects are coming.</p>}
+    <p class="more">More on the bench. The next one lands soon.</p>
   </section>
 
   <section class="wrap principle" id="about">
