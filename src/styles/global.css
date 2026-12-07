@@ -159,7 +159,7 @@ h1 em { font-style: normal; font-weight: 300; color: var(--muted); }
 /* ---------- philosophy ---------- */
 .principle {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 80px);
-  padding: clamp(64px, 8vw, 104px) 0; border-top: 1px solid var(--line); scroll-margin-top: 16px;
+  padding: clamp(64px, 8vw, 104px) 0; border-top: 1px solid var(--line); scroll-margin-top: 16px; align-items: center;
 }
 .big-note {
   position: relative; display: flex; flex-direction: column; min-height: 320px; padding: 28px 30px;
@@ -175,9 +175,6 @@ h1 em { font-style: normal; font-weight: 300; color: var(--muted); }
 .note-footer { margin: auto 0 0; padding-top: 28px; text-align: right; font-size: 14px; }
 .principle-copy { padding-top: 8px; }
 .principle-copy > p { margin: 20px 0 0; max-width: 56ch; font-size: 17px; line-height: 1.7; color: var(--ink-2); }
-.manifesto { list-style: none; margin: 28px 0 0; padding: 0; counter-reset: m; }
-.manifesto li { display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 16px; font-weight: 650; }
-.manifesto li span { font-family: var(--display); font-weight: 600; color: var(--muted); min-width: 2.2ch; }
 
 /* ---------- field notes (changelog) ---------- */
 .notes { border-top: 1px solid var(--line); padding: clamp(64px, 8vw, 96px) 0; scroll-margin-top: 16px; }
