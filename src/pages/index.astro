@@ -113,7 +113,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en', { day: 'numeric', month: 'sh
               <li>
                 <time datetime={n.date.toISOString().slice(0, 10)}>{fmt(n.date)}</time>
                 <p class="what">
-                  {n.project.data.url ? <a href={n.project.data.url}>{n.project.data.title}</a> : <b>{n.project.data.title}</b>}
+                  {n.project.data.url ? <a href={n.project.data.url} target="_blank" rel="noopener">{n.project.data.title}<span class="sr-only"> (opens in a new tab)</span></a> : <b>{n.project.data.title}</b>}
                   {' — '}{n.note}
                 </p>
               </li>
@@ -159,7 +159,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en', { day: 'numeric', month: 'sh
     const linked = entries.filter((el) => el.querySelector('a.stretch'));
     if (linked.length) {
       const pick = linked[Math.floor(Math.random() * linked.length)];
-      window.location.href = pick.querySelector<HTMLAnchorElement>('a.stretch')!.href;
+      window.open(pick.querySelector<HTMLAnchorElement>('a.stretch')!.href, '_blank', 'noopener');
       return;
     }
     if (search) search.value = '';

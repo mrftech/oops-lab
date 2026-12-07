@@ -21,7 +21,7 @@ const statusLabel = { live: 'Live', testing: 'Testing', building: 'Building', ar
 
   <div class="body">
     <h2 id="featured-title" class="title">
-      {url ? <a class="stretch" href={url}>{title}</a> : title}
+      {url ? <a class="stretch" href={url} target="_blank" rel="noopener">{title}<span class="sr-only"> (opens in a new tab)</span></a> : title}
     </h2>
     <p class="desc">{tagline}</p>
     {oops && <p class="oops"><span>Oops:</span> {oops.replace(/^Oops:\s*/i, '')}</p>}

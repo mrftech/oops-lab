@@ -19,7 +19,7 @@ const updatedLabel = updated?.toLocaleDateString('en', { month: 'short', year: '
   <span class="num" aria-hidden="true">{num}</span>
   <div class="main">
     <h3 class="title">
-      {url ? <a class="stretch" href={url}>{title}</a> : title}
+      {url ? <a class="stretch" href={url} target="_blank" rel="noopener">{title}<span class="sr-only"> (opens in a new tab)</span></a> : title}
     </h3>
     <p class="desc">{tagline}</p>
     {oops && <p class="oops"><span>Oops:</span> {oops.replace(/^Oops:\s*/i, '')}</p>}
